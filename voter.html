@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voter</title>
+</head>
+<style>
+    body{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background:linear-gradient(to right, orange,white,green);
+    }
+    .main{
+        display: flex;
+        row-gap: 100px;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+    }
+    form{
+        border:none;
+        box-shadow: 10px 10px 10px rgba(0,0,0,0.5);
+        background-color: lightblue;
+        border-radius: 10px;
+        width:400px;
+        height:300px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+    input{
+        width: 300px;
+        background-color: rgba(128, 128, 128, 0.249);
+        height: 30px;
+        border:1px solid gray;
+        border-radius: 8px;
+
+    }
+    #mysubmit{
+        font-size: 20px;
+        border-radius: 6px;
+        background-color: skyblue;
+        padding: 10px  20px;
+    }
+    #mysubmit:hover{
+        opacity: 1;
+        background-color: orange;
+    }
+    #mysubmit:active{
+        opacity: 1;
+        background-color: orange;
+        padding: 10px  20px;
+    }
+</style>
+<body>
+    <div class="main">
+    <h1>Please Fill The Form</h1>
+    <form>
+        First Name : <input type="text" id="fname"><br>
+        Last Name : <input type="text" id="lname"><br>
+        DoB :<input type="date" id="dob"><br>
+        <button id="mysubmit">Submit</button>
+    </form>
+</div>
+    <script>
+        let firstname=document.getElementById('fname');
+        let lastname=document.getElementById('lname');
+        let dob=document.getElementById('dob');
+        let submit=document.getElementById('mysubmit');
+
+        submit.onclick=function(e){
+            e.preventDefault();
+            let birthdate = new Date(dob.value);
+            let today=new Date();
+            let age=today.getFullYear() - birthdate.getFullYear();
+
+            let monthdiff =today.getMonth() -birthdate.getMonth();
+            if(monthdiff < 0 || (monthdiff === 0 && today.getDate() < birthdate.getDate())){
+                age--;
+            }
+            if(age>=18){
+               localStorage.setItem("fname",firstname.value);
+               localStorage.setItem("lname",lastname.value);
+               localStorage.setItem("dob",dob.value);
+                window.location.href="getvoter.html";
+            }
+            else{
+               window.alert("You must be at least 18 years old to get a voter card.");
+            }
+        }
+    </script>
+    
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voter ID Card</title>
+    <style>
+        body {
+             display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+            font-family: 'Segoe UI';
+        }
+
+        .voter-card {
+            width: 360px;
+            height: 480px;
+            background: linear-gradient(to bottom, #ffffff 0%, #e6f2ff 100%);
+            border-radius: 25px;
+            box-shadow: 0 12px 25px rgba(0,0,0,0.25);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 25px 20px;
+            position: relative;
+            border: 2px solid #007BFF;
+            transition: transform 0.3s ease;
+        }
+
+        .voter-card:hover {
+            transform: scale(1.03);
+        }
+
+        .logo{
+            width: 80px;
+            height: 80px;
+            margin-bottom: 10px;
+        }
+
+        h3{
+            margin: 5px 0;
+            text-align: center;
+            font-size: 16px;
+            color: #004080;
+            font-weight: bold;
+        }
+
+        .photo{
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            margin: 15px 0;
+            object-fit: cover;
+            border: 3px solid #007BFF;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .info{
+            width: 100%;
+            margin-top: 10px;
+            padding: 0 15px;
+            text-align: left;
+        }
+
+        .info p{
+            margin: 10px 0;
+            font-size: 15px;
+            font-weight: 500;
+            color: #003366;
+        }
+
+        .info span{
+            font-weight: bold;
+            color: #000;
+        }
+
+        .voter-id-number{
+            font-family: monospace;
+            letter-spacing: 2px;
+            font-weight: bold;
+            color: #ff3300;
+        }
+
+        .footer{
+            position: absolute;
+            bottom: 15px;
+            font-size: 12px;
+            color: #555;
+            text-align: center;
+            width: 100%;
+        }
+        button{
+        font-family: segoe ui;
+        font-size: 15px;
+        background-color: green;
+        border:1px solid black;
+        border-radius: 8px;
+        padding: 10px 15px;
+        cursor: pointer;
+        margin: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="voter-card">
+        <img class="logo" src="image2.png" alt="ECI Logo">
+        <h3>ELECTION COMMISSION OF INDIA</h3>
+        <h3>VOTER IDENTIFICATION CARD</h3>
+        <img class="photo" src="https://i.pravatar.cc/100" alt="Voter Photo">
+        <div class="info">
+            <p id="name">Name: </p>
+            <p id="dob">Date of Birth: </p>
+            <p id="vid">Voter ID: <span class="voter-id-number" id="voterId">XXXX1234</span></p>
+        </div>
+        <div class="footer">This is a digitally generated voter ID card.</div>
+    </div>
+        <button id="printdoc">Print</button>
+
+
+    <script>
+        // Get user data from localStorage
+        let fname = localStorage.getItem("fname");
+        let lname = localStorage.getItem("lname");
+        let dobValue = localStorage.getItem("dob");
+
+        document.getElementById('name').innerText = "Name: " + fname + " " + lname;
+        document.getElementById('dob').innerText = "Date of Birth: " + dobValue;
+
+        // Generate a random Voter ID
+        function generateVoterID() {
+            const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+            const numbers = "0123456789";
+            let id = "";
+            for (let i = 0; i < 4; i++) {
+                id += letters.charAt(Math.floor(Math.random() * letters.length));
+            }
+            for (let i = 0; i < 4; i++) {
+                id += numbers.charAt(Math.floor(Math.random() * numbers.length));
+            }
+            return id;
+        }
+
+        document.getElementById('voterId').innerText = generateVoterID();
+
+        let printdoc=document.getElementById('printdoc');
+        printdoc.onclick=function(){
+            printdoc.style.display="none"
+            window.print();
+            printdoc.style.display="bolck";
+        }
+    </script>
+</body>
+</html>

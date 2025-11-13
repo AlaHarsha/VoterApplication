@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voter_Login</title>
+</head>
+<style>
+    body{
+        background-color: rgba(128, 128, 128, 0.213);
+    }
+    .main-header{
+        display:flex;
+        justify-content: space-between; /* pushes logos left, login button right */
+        align-items:center;
+        padding: 10px 20px;
+    }
+    .logo-class{
+        display: flex;
+        align-items: center;
+    }
+    .logo{
+        height: 80px;
+        width:80px;
+        margin-left: 20px;
+        margin-right: 20px;
+    }
+    .logos{
+        display:flex;
+        gap: 20px; /* space between two logo sections */
+    }
+    .hr1{
+        height: 70px;
+        margin-left:10px;
+    }
+    .login-btn button{
+        border:none;
+        padding:10px 20px;
+        font-size: 16px;
+        background-color:rgba(128, 128, 128, 0.394);
+        cursor: pointer;
+        border-radius: 5px;
+    }
+    .instructions h2{
+        font-family: 'Segoe UI';
+        font-size: 50px;
+        background:linear-gradient(to right, orange,white,green);
+        text-align: center;
+    }
+    .instructions{
+        font-family: 'Segoe UI';
+        font-size: 30px;
+        background-color:rgba(0, 0, 0, 0.132);
+    }
+</style>
+<body>
+    <header>
+    <div class="main-header">
+        <div class="logos">
+            <div class="logo-class">
+                <img  class="logo" src="image1.png" alt="not">
+                <h1 style="color:rgba(0, 0, 255, 0.565) ;">ECINet</h1>
+                <hr class="hr1">
+            </div>
+            <div class="logo-class">
+                <img src="image2.png" alt="not">
+                <div style="display: block;">
+                    <p>मतदाता सेवा पोर्टल</p>
+                    <p>VOTERS’ SERVICE PORTAL</p>
+                </div>
+            </div>
+        </div>
+        <div class="login-btn">
+            <button id="login">Get VoterId ➜]</button>
+        </div>
+    </div>
+    </header>
+    <section>
+        <hr>
+    </section>
+    <section>
+        <div class="instructions">
+    <h2>How to Use the Voter Application</h2>
+    <ol>
+        <li>Click the <strong>“Get Voter ID”</strong> button on the main page.</li>
+        <li>A <strong>form will appear</strong> asking for your details.</li>
+        <li>Enter your <strong>Name</strong> in the Name field.</li>
+        <li>Enter your <strong>Age</strong> in the Age field.</li>
+        <li>Click <strong>Submit</strong> to process your application.</li>
+        <li>If your age is 18 or older:
+            <ul>
+                <li>You will see a <strong>congratulations message</strong> with your Voter ID.</li>
+            </ul>
+        </li>
+        <li>If your age is below 18:
+            <ul>
+                <li>You will see a message saying <strong>“You are not eligible for a voter ID.”</strong></li>
+            </ul>
+        </li>
+        <li>You can restart the process by clicking <strong>“Get Voter ID”</strong> again if needed.</li>
+    </ol>
+</div>
+
+    </section>
+    <script>
+        document.addEventListener("DOMContentLoaded",function(){
+            let login=document.getElementById('login');
+            login.addEventListener("click",function(){
+                window.location.href="http://127.0.0.1:5500/voterApplication/voter.html";
+            })
+
+        });
+    </script>
+</body>
+</html>
